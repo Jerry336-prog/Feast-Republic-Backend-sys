@@ -226,3 +226,6 @@ LOGGING = {
         "feast": {"handlers": ["console"], "level": "INFO", "propagate": False}
     },
 }
+
+if os.environ.get("RENDER") == "true":
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
