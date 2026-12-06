@@ -1,0 +1,485 @@
+{
+  "menu": [
+    {
+      "id": "jollof",
+      "slug": "jollof",
+      "name": "Party Jollof Rice",
+      "price": 2500,
+      "category": "Rice Meals",
+      "categoryId": "cat-1",
+      "description": "Smoky tomato rice, slow-cooked with peppers and fragrant spices.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 0,
+      "imagePosition": "12% 70%",
+      "tag": "THE CROWD FAVOURITE",
+      "available": true,
+      "published": true,
+      "featured": true,
+      "promoPrice": null,
+      "optionGroupIds": [
+        "portion",
+        "protein",
+        "extras"
+      ],
+      "allergens": "Ingredients may include common allergens. Contact the restaurant for specific dietary needs."
+    },
+    {
+      "id": "fried-rice",
+      "slug": "fried-rice",
+      "name": "Nigerian Fried Rice",
+      "price": 2800,
+      "category": "Rice Meals",
+      "categoryId": "cat-1",
+      "description": "Golden rice with colourful vegetables and a savoury finish.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 1,
+      "imagePosition": "15% 65%",
+      "tag": "MADE FOR YOUR CRAVINGS",
+      "available": true,
+      "published": true,
+      "featured": false,
+      "promoPrice": null,
+      "optionGroupIds": [
+        "portion",
+        "protein",
+        "extras"
+      ],
+      "allergens": "Ingredients may include common allergens. Contact the restaurant for specific dietary needs."
+    },
+    {
+      "id": "coconut-rice",
+      "slug": "coconut-rice",
+      "name": "Coconut Rice",
+      "price": 3000,
+      "category": "Rice Meals",
+      "categoryId": "cat-1",
+      "description": "A fragrant rice bowl with a delicate coconut flavour.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 2,
+      "imagePosition": "20% 60%",
+      "tag": "MADE FOR YOUR CRAVINGS",
+      "available": true,
+      "published": true,
+      "featured": false,
+      "promoPrice": null,
+      "optionGroupIds": [
+        "portion",
+        "protein",
+        "extras"
+      ],
+      "allergens": "Ingredients may include common allergens. Contact the restaurant for specific dietary needs."
+    },
+    {
+      "id": "chicken",
+      "slug": "chicken",
+      "name": "Grilled Chicken",
+      "price": 3500,
+      "category": "Chicken and Proteins",
+      "categoryId": "cat-2",
+      "description": "Flame-grilled chicken, finished with a bold pepper glaze.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 3,
+      "imagePosition": "0% 10%",
+      "tag": "MADE FOR YOUR CRAVINGS",
+      "available": true,
+      "published": true,
+      "featured": true,
+      "promoPrice": null,
+      "optionGroupIds": [],
+      "allergens": "Ingredients may include common allergens. Contact the restaurant for specific dietary needs."
+    },
+    {
+      "id": "fried-chicken",
+      "slug": "fried-chicken",
+      "name": "Fried Chicken",
+      "price": 3000,
+      "category": "Chicken and Proteins",
+      "categoryId": "cat-2",
+      "description": "Golden, seasoned chicken with a deliciously crisp finish.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 4,
+      "imagePosition": "0% 20%",
+      "tag": "MADE FOR YOUR CRAVINGS",
+      "available": true,
+      "published": true,
+      "featured": false,
+      "promoPrice": null,
+      "optionGroupIds": [],
+      "allergens": "Ingredients may include common allergens. Contact the restaurant for specific dietary needs."
+    },
+    {
+      "id": "jollof-combo",
+      "slug": "jollof-combo",
+      "name": "Jollof Chicken Combo",
+      "price": 5500,
+      "category": "Meal Combos",
+      "categoryId": "cat-7",
+      "description": "Party jollof, pepper chicken and sweet fried plantain.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 5,
+      "imagePosition": "10% 50%",
+      "tag": "THE WHOLE FEAST",
+      "available": true,
+      "published": true,
+      "featured": true,
+      "promoPrice": 5000,
+      "optionGroupIds": [
+        "portion",
+        "protein",
+        "extras"
+      ],
+      "allergens": "Ingredients may include common allergens. Contact the restaurant for specific dietary needs."
+    },
+    {
+      "id": "fried-rice-combo",
+      "slug": "fried-rice-combo",
+      "name": "Fried Rice Chicken Combo",
+      "price": 5800,
+      "category": "Meal Combos",
+      "categoryId": "cat-7",
+      "description": "Vegetable rice, grilled chicken and a generous side of plantain.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 6,
+      "imagePosition": "20% 60%",
+      "tag": "MADE FOR YOUR CRAVINGS",
+      "available": true,
+      "published": true,
+      "featured": false,
+      "promoPrice": null,
+      "optionGroupIds": [
+        "portion",
+        "protein",
+        "extras"
+      ],
+      "allergens": "Ingredients may include common allergens. Contact the restaurant for specific dietary needs."
+    },
+    {
+      "id": "egusi",
+      "slug": "egusi",
+      "name": "Egusi and Pounded Yam",
+      "price": 4500,
+      "category": "Local Meals",
+      "categoryId": "cat-3",
+      "description": "Rich melon-seed soup with leafy greens and soft pounded yam.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 7,
+      "imagePosition": "100% 0%",
+      "tag": "MADE FOR YOUR CRAVINGS",
+      "available": true,
+      "published": true,
+      "featured": true,
+      "promoPrice": null,
+      "optionGroupIds": [
+        "portion",
+        "protein",
+        "extras"
+      ],
+      "allergens": "Contains melon seeds. Ask about ingredients before ordering."
+    },
+    {
+      "id": "amala",
+      "slug": "amala",
+      "name": "Amala and Abula",
+      "price": 3500,
+      "category": "Local Meals",
+      "categoryId": "cat-3",
+      "description": "Soft amala served with ewedu, gbegiri and pepper stew.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 8,
+      "imagePosition": "100% 20%",
+      "tag": "MADE FOR YOUR CRAVINGS",
+      "available": true,
+      "published": true,
+      "featured": false,
+      "promoPrice": null,
+      "optionGroupIds": [
+        "portion",
+        "protein",
+        "extras"
+      ],
+      "allergens": "Ingredients may include common allergens. Contact the restaurant for specific dietary needs."
+    },
+    {
+      "id": "plantain",
+      "slug": "plantain",
+      "name": "Fried Plantain",
+      "price": 1000,
+      "category": "Sides and Extras",
+      "categoryId": "cat-5",
+      "description": "Sweet, caramelised slices of golden fried plantain.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 9,
+      "imagePosition": "50% 100%",
+      "tag": "MADE FOR YOUR CRAVINGS",
+      "available": true,
+      "published": true,
+      "featured": false,
+      "promoPrice": null,
+      "optionGroupIds": [],
+      "allergens": "Ingredients may include common allergens. Contact the restaurant for specific dietary needs."
+    },
+    {
+      "id": "moimoi",
+      "slug": "moimoi",
+      "name": "Moimoi",
+      "price": 1200,
+      "category": "Sides and Extras",
+      "categoryId": "cat-5",
+      "description": "Soft steamed bean pudding with a gently spiced pepper blend.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 10,
+      "imagePosition": "65% 60%",
+      "tag": "MADE FOR YOUR CRAVINGS",
+      "available": true,
+      "published": true,
+      "featured": false,
+      "promoPrice": null,
+      "optionGroupIds": [],
+      "allergens": "Ingredients may include common allergens. Contact the restaurant for specific dietary needs."
+    },
+    {
+      "id": "meat-pie",
+      "slug": "meat-pie",
+      "name": "Meat Pie",
+      "price": 1500,
+      "category": "Snacks and Pastries",
+      "categoryId": "cat-4",
+      "description": "Buttery pastry filled with seasoned beef and vegetables.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 11,
+      "imagePosition": "center",
+      "tag": "MADE FOR YOUR CRAVINGS",
+      "available": true,
+      "published": true,
+      "featured": false,
+      "promoPrice": null,
+      "optionGroupIds": [],
+      "allergens": "Ingredients may include common allergens. Contact the restaurant for specific dietary needs."
+    },
+    {
+      "id": "small-chops",
+      "slug": "small-chops",
+      "name": "Small Chops Box",
+      "price": 3000,
+      "category": "Snacks and Pastries",
+      "categoryId": "cat-4",
+      "description": "A party-ready selection of savoury bites.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 12,
+      "imagePosition": "center",
+      "tag": "MADE FOR YOUR CRAVINGS",
+      "available": true,
+      "published": true,
+      "featured": false,
+      "promoPrice": null,
+      "optionGroupIds": [],
+      "allergens": "Ingredients may include common allergens. Contact the restaurant for specific dietary needs."
+    },
+    {
+      "id": "zobo",
+      "slug": "zobo",
+      "name": "Zobo",
+      "price": 800,
+      "category": "Drinks",
+      "categoryId": "cat-6",
+      "description": "A chilled hibiscus drink with a bright, warming spice finish.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 13,
+      "imagePosition": "center",
+      "tag": "MADE FOR YOUR CRAVINGS",
+      "available": true,
+      "published": true,
+      "featured": false,
+      "promoPrice": null,
+      "optionGroupIds": [],
+      "allergens": "Ingredients may include common allergens. Contact the restaurant for specific dietary needs."
+    },
+    {
+      "id": "chapman",
+      "slug": "chapman",
+      "name": "Chapman",
+      "price": 1500,
+      "category": "Drinks",
+      "categoryId": "cat-6",
+      "description": "A fruity, refreshing Nigerian favourite.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 14,
+      "imagePosition": "center",
+      "tag": "MADE FOR YOUR CRAVINGS",
+      "available": true,
+      "published": true,
+      "featured": false,
+      "promoPrice": null,
+      "optionGroupIds": [],
+      "allergens": "Ingredients may include common allergens. Contact the restaurant for specific dietary needs."
+    },
+    {
+      "id": "water",
+      "slug": "water",
+      "name": "Bottled Water",
+      "price": 400,
+      "category": "Drinks",
+      "categoryId": "cat-6",
+      "description": "A chilled bottle to keep things simple and refreshing.",
+      "image": "/images/nigerian-feast-hero.webp",
+      "imageTile": 15,
+      "imagePosition": "center",
+      "tag": "MADE FOR YOUR CRAVINGS",
+      "available": true,
+      "published": true,
+      "featured": false,
+      "promoPrice": null,
+      "optionGroupIds": [],
+      "allergens": "Ingredients may include common allergens. Contact the restaurant for specific dietary needs."
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "Rice Meals",
+      "active": true,
+      "position": 1
+    },
+    {
+      "id": "cat-2",
+      "name": "Chicken and Proteins",
+      "active": true,
+      "position": 2
+    },
+    {
+      "id": "cat-3",
+      "name": "Local Meals",
+      "active": true,
+      "position": 3
+    },
+    {
+      "id": "cat-4",
+      "name": "Snacks and Pastries",
+      "active": true,
+      "position": 4
+    },
+    {
+      "id": "cat-5",
+      "name": "Sides and Extras",
+      "active": true,
+      "position": 5
+    },
+    {
+      "id": "cat-6",
+      "name": "Drinks",
+      "active": true,
+      "position": 6
+    },
+    {
+      "id": "cat-7",
+      "name": "Meal Combos",
+      "active": true,
+      "position": 7
+    }
+  ],
+  "optionGroups": [
+    {
+      "id": "portion",
+      "name": "Portion size",
+      "type": "single",
+      "required": true,
+      "min": 1,
+      "max": 1,
+      "options": [
+        {
+          "id": "regular",
+          "name": "Regular",
+          "price": 0,
+          "available": true
+        },
+        {
+          "id": "large",
+          "name": "Large",
+          "price": 1000,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "protein",
+      "name": "Add a protein",
+      "type": "single",
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "options": [
+        {
+          "id": "none",
+          "name": "No extra protein",
+          "price": 0,
+          "available": true
+        },
+        {
+          "id": "grilled-chicken",
+          "name": "Grilled chicken",
+          "price": 3500,
+          "available": true
+        },
+        {
+          "id": "beef",
+          "name": "Peppered beef",
+          "price": 2000,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "extras",
+      "name": "Sides & extras",
+      "type": "multiple",
+      "required": false,
+      "min": 0,
+      "max": 2,
+      "options": [
+        {
+          "id": "dodo",
+          "name": "Fried plantain",
+          "price": 1000,
+          "available": true
+        },
+        {
+          "id": "moimoi-extra",
+          "name": "Moimoi",
+          "price": 1200,
+          "available": true
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "zone-1",
+      "name": "Central delivery zone",
+      "fee": 1500,
+      "active": true
+    },
+    {
+      "id": "zone-2",
+      "name": "Extended delivery zone",
+      "fee": 2500,
+      "active": true
+    }
+  ],
+  "promotions": [
+    {
+      "id": "promo-1",
+      "name": "Welcome to the republic",
+      "code": "FEAST10",
+      "type": "percentage",
+      "value": 10,
+      "minimum": 3000,
+      "limit": 100,
+      "used": 12,
+      "active": true,
+      "start": "2026-01-01",
+      "end": "2027-12-31",
+      "description": "10% off food orders of ₦3,000 or more. Maximum discount ₦2,000.",
+      "maxDiscount": 2000
+    }
+  ]
+}
