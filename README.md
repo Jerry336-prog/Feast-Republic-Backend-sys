@@ -89,3 +89,7 @@ Commit Python source, migrations, tests, management seed data, documentation, `r
 Keep `.env`, `.venv`, SQLite databases, uploaded media, generated `staticfiles`, logs and tool caches local. `.gitignore` excludes them. The existing local SQLite file is preserved as data; the configured application uses Supabase PostgreSQL. Do not commit database dumps or private keys.
 
 This is a Python backend: it does not require npm, a JavaScript Supabase client or `node_modules`. Supabase database access uses Django/Psycopg and storage requests use the Python service.
+
+## Render deployment
+
+Render sets RENDER=true and RENDER_EXTERNAL_HOSTNAME. The application automatically allows that platform hostname and disables public Django debug pages on Render, even if DJANGO_DEBUG was accidentally enabled. Supply a strong DJANGO_SECRET_KEY, the existing Supabase DATABASE_URL, Supabase Storage server credentials, FRONTEND_URL=https://feast-republic.vercel.app and matching CORS_ALLOWED_ORIGINS/CSRF_TRUSTED_ORIGINS. Custom backend domains can be added through DJANGO_ALLOWED_HOSTS. The frontend proxies /api to this service so browser cookies remain on the frontend origin; keep COOKIE_SAMESITE=Lax. Use Gunicorn, collect static files, and apply reviewed migrations.

@@ -23,13 +23,19 @@ def env_list(name, default=""):
     ]
 
 
-DEBUG = env_bool("DJANGO_DEBUG", True)
+IS_RENDER = os.environ.get("RENDER") == "true"
+# Never expose Django debug pages on the public Render service.
+DEBUG = False if IS_RENDER else env_bool("DJANGO_DEBUG", True)
 SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY", "local-development-only-change-before-deployment"
 )
 if not DEBUG and SECRET_KEY == "local-development-only-change-before-deployment":
     raise ImproperlyConfigured("DJANGO_SECRET_KEY is required in production.")
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver")
+# Render supplies this trusted hostname; keep explicit custom hosts as well.
+render_hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip()
+if IS_RENDER and render_hostname and render_hostname not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(render_hostname)
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
