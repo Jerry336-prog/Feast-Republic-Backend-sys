@@ -88,3 +88,20 @@ class OrderSerializer(ModelSerializer):
             "assignee",
             "dispatchNotes",
         ]
+
+
+class ActiveOrderSerializer(ModelSerializer):
+    created = serializers.DateTimeField(source="created_at")
+    paymentStatus = serializers.CharField(source="payment_status")
+
+    class Meta:
+        model = Order
+        fields = [
+            "id",
+            "number",
+            "token",
+            "status",
+            "paymentStatus",
+            "created",
+            "total",
+        ]

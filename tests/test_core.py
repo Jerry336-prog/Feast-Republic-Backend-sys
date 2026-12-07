@@ -488,3 +488,41 @@ def test_pagination_links_stay_on_the_frontend_api_proxy(client, catalog):
     assert second.status_code == 200
     assert second.data["previous"].startswith(BASE + "menu/?")
     assert "page_size=1" in second.data["previous"]
+
+
+@pytest.mark.parametrize("terminal_status", ["DELIVERED", "CANCELLED", "REJECTED"])
+def test_active_orders_are_session_private_and_completed_links_still_work(
+    client, catalog, terminal_status
+):
+    from datetime import timedelta
+    from django.utils import timezone
+
+    first = order(client, catalog)
+    second = order(client, catalog)
+    result = client.get(BASE + "orders/active/")
+    assert result.status_code == 200
+    assert {row["id"] for row in result.data["results"]} == {
+        str(first.pk),
+        str(second.pk),
+    }
+    assert "address" not in result.data["results"][0]
+    assert APIClient().get(BASE + "orders/active/").data["results"] == []
+    first.status = terminal_status
+    first.save()
+    second.expires_at = timezone.now() - timedelta(minutes=1)
+    second.save()
+    assert client.get(BASE + "orders/active/").data["results"] == []
+    assert client.get(BASE + f"tracking/{first.token}/").status_code == 200
+
+
+def test_active_orders_only_return_account_owner(client, catalog, admin):
+    first = order(client, catalog)
+    first.user = admin
+    first.save()
+    client.force_authenticate(admin)
+    assert (
+        client.get(BASE + "orders/active/").data["results"][0]["token"] == first.token
+    )
+    other = User.objects.create_user("other@example.com")
+    client.force_authenticate(other)
+    assert client.get(BASE + "orders/active/").data["results"] == []

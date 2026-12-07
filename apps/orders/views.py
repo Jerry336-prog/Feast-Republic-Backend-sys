@@ -1,4 +1,6 @@
 from django.db import transaction
+from django.db.models import Q
+from django.utils import timezone
 from django.http import FileResponse
 from rest_framework import viewsets, serializers
 from rest_framework.permissions import AllowAny
@@ -11,8 +13,14 @@ from rest_framework.throttling import ScopedRateThrottle
 from common.permissions import IsOperator, has_permission
 from apps.deliveries.models import Delivery
 from .models import Order
-from .serializers import OrderSerializer, CheckoutSerializer
-from .services import validate_checkout, create_order, authorize_order, transition_order
+from .serializers import OrderSerializer, CheckoutSerializer, ActiveOrderSerializer
+from .services import (
+    validate_checkout,
+    create_order,
+    authorize_order,
+    transition_order,
+    owner_session,
+)
 
 
 class CheckoutView(APIView):
@@ -38,7 +46,7 @@ class OrderViewSet(viewsets.ReadOnlyModelViewSet):
     def get_permissions(self):
         return (
             [AllowAny()]
-            if self.action in ["create", "retrieve"]
+            if self.action in ["create", "retrieve", "active"]
             else super().get_permissions()
         )
 
@@ -50,6 +58,27 @@ class OrderViewSet(viewsets.ReadOnlyModelViewSet):
             if self.request.user.is_authenticated
             else Order.objects.none()
         )
+
+    @action(detail=False, methods=["get"], serializer_class=ActiveOrderSerializer)
+    def active(self, request):
+        ownership = Q(pk__in=[])
+        if request.user.is_authenticated:
+            ownership |= Q(user=request.user)
+        # A read must not create a new guest session or expose another customer's orders.
+        if request.session.session_key:
+            ownership |= Q(user__isnull=True, owner_session=owner_session(request))
+        orders = (
+            Order.objects.filter(ownership)
+            .order_by("-created_at", "-pk")
+            .exclude(status__in=["DELIVERED", "CANCELLED", "REJECTED"])
+            .exclude(status="AWAITING_PAYMENT", expires_at__lte=timezone.now())
+        )
+        page = self.paginate_queryset(orders)
+        response = self.get_paginated_response(
+            ActiveOrderSerializer(page, many=True).data
+        )
+        response["Cache-Control"] = "private, no-store"
+        return response
 
     def retrieve(self, request, *args, **kwargs):
         order = get_object_or_404(Order, pk=kwargs["pk"])

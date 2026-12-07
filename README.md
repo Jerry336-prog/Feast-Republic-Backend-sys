@@ -93,3 +93,12 @@ This is a Python backend: it does not require npm, a JavaScript Supabase client 
 ## Render deployment
 
 Render sets RENDER=true and RENDER_EXTERNAL_HOSTNAME. The application automatically allows that platform hostname and disables public Django debug pages on Render, even if DJANGO_DEBUG was accidentally enabled. Supply a strong DJANGO_SECRET_KEY, the existing Supabase DATABASE_URL, Supabase Storage server credentials, FRONTEND_URL=https://feast-republic.vercel.app and matching CORS_ALLOWED_ORIGINS/CSRF_TRUSTED_ORIGINS. Custom backend domains can be added through DJANGO_ALLOWED_HOSTS. The frontend proxies /api to this service so browser cookies remain on the frontend origin; keep COOKIE_SAMESITE=Lax. Use Gunicorn, collect static files, and apply reviewed migrations.
+
+
+## Active order tracking
+
+`GET /api/v1/orders/active/` provides paginated private tracking summaries for the
+signed-in customer and/or guest orders belonging to the current browser session.
+It excludes delivered, cancelled, rejected and expired unpaid orders. Existing
+secure `/api/v1/tracking/<token>/` links remain usable for historical orders.
+No schema migration or additional environment variables are required.
