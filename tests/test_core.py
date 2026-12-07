@@ -477,3 +477,14 @@ def test_duplicate_cart_lines_preserve_total_quantity(client, catalog):
         client.put(BASE + "cart/", {"items": [line, line]}, format="json").status_code
         == 400
     )
+
+
+def test_pagination_links_stay_on_the_frontend_api_proxy(client, catalog):
+    first = client.get(BASE + "menu/?page_size=1")
+    assert first.status_code == 200
+    assert first.data["next"].startswith(BASE + "menu/?")
+    assert "http" not in first.data["next"]
+    second = client.get(first.data["next"])
+    assert second.status_code == 200
+    assert second.data["previous"].startswith(BASE + "menu/?")
+    assert "page_size=1" in second.data["previous"]
